@@ -1,0 +1,33 @@
+{
+  "name": "dsh-ghh-workbuddy",
+  "version": "0.2.0",
+  "private": true,
+  "description": "把 WorkBuddy 网关接进 DSH：本机回环中继会清洗上游拒绝的提示词片段与客户端指纹，随 DSH 进程启停，无需额外进程或计划任务。Local loopback relay that lets an API key drive WorkBuddy models from DSH.",
+  "type": "module",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "workbuddy",
+    "relay",
+    "openai-compatible"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
