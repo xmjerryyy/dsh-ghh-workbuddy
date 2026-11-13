@@ -32,16 +32,27 @@ channel` → `request illegal`）。实测踩到过**四道独立的闸门**，�
 
 ## 安装
 
-```powershell
-# 1. 把本文件夹挂进 profile 的 node_modules
-$target = "D:\01\dshwin\.dsh-home\profiles\desktop\node_modules\dsh-ghh-workbuddy"
-New-Item -ItemType Junction -Path $target -Target "D:\01\ds\插件\dsh-ghh-workbuddy"
+关键点：DSH 判断「装没装」，看的是 profile 的 **`dependencies`**，不是 `node_modules`。
+只建目录链接、只往 `bundles` 里手写一条，会在下次重启时被冲掉——插件既不加载，
+设置页的插件列表里也看不到它。
 
-# 2. 把它列入 profile 的 bundles（package.json → dsh.profile.bundles）
-#    加上一行 "dsh-ghh-workbuddy"
+```powershell
+$profile = "$env:DSH_HOME\profiles\desktop"   # 换成你的 profile 目录
+
+# 1. 登记依赖（和其他本地插件一样用 link: 协议）
+#    编辑 $profile\package.json → dependencies，加入：
+#      "dsh-ghh-workbuddy": "link:D:/01/ds/插件/dsh-ghh-workbuddy"
+#
+# 2. 列入 bundles（package.json → dsh.profile.bundles）
+#      "dsh-ghh-workbuddy"
+#
+# 3. 同步链接与 lockfile（用 DSH 自带的 pnpm）
+cd $profile
+node "$env:DSH_HOME\..\..\dshwin\app\resources\runtime\primary-runtime\dependencies\pnpm\bin\pnpm.mjs" install
+#    或直接执行：pnpm install
 ```
 
-3. 放入 API Key（凭据层，不写进配置）：
+4. 放入 API Key（凭据层，不写进配置）：
 
 ```yaml
 # $DSH_HOME/.credentials.yaml
@@ -49,7 +60,11 @@ refs:
   WORKBUDDY_API_KEY: ck_...
 ```
 
-4. 重启 DSH，模型选择器出现 `WorkBuddy API` 分组。
+5. 重启 DSH。此时应该同时满足：
+
+- 设置页的插件列表里出现 **dsh-ghh-workbuddy**
+- 模型选择器里出现 **WorkBuddy API** 分组
+- `Invoke-WebRequest http://127.0.0.1:8899/healthz` 返回 `{"ok":true,...}`
 
 ## 配置项
 
