@@ -36,46 +36,10 @@
           maxTokensField: max_tokens
           thinkingFormat: openai
         models:
-          - id: hy4free
-            name: WorkBuddy · Hy4 免费
-            contextWindow: 960000
-            maxTokens: 64000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              high: high
-          - id: hy4std
-            name: WorkBuddy · Hy4 STD
-            contextWindow: 960000
-            maxTokens: 64000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              high: high
-          - id: hy3
-            name: WorkBuddy · Hy3 免费
-            contextWindow: 192000
-            maxTokens: 64000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              high: high
-          - id: hy3-x
-            name: WorkBuddy · Hy3-X
-            contextWindow: 192000
-            maxTokens: 64000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              high: high
-          - id: deepseek-v4.1-flash
-            name: WorkBuddy · DeepSeek V4.1 Flash
+          - id: glm-5.4
+            name: WorkBuddy · GLM-5.4
             contextWindow: 1000000
-            maxTokens: 128000
+            maxTokens: 32768
             input:
               - text
               - image
@@ -95,7 +59,18 @@
               high: high
               max: max
           - id: glm-5.3-flash
-            name: WorkBuddy · GLM-5.3 Flash
+            name: WorkBuddy · GLM-5.3-Flash
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: glm-5.3-flashx
+            name: WorkBuddy · GLM-5.3-FlashX
             contextWindow: 1000000
             maxTokens: 131072
             input:
@@ -113,66 +88,68 @@
               - text
               - image
             reasoningEfforts:
-              medium: medium
-          - id: space-bunny
-            name: WorkBuddy · Space-Bunny
+              high: high
+              xhigh: xhigh
+          - id: kimi-k3-2
+            name: WorkBuddy · Kimi-K3
             contextWindow: 1000000
-            maxTokens: 128000
+            maxTokens: 32000
             input:
               - text
               - image
             reasoningEfforts:
               low: low
-              medium: medium
               high: high
-              xhigh: xhigh
               max: max
-          - id: minimax-m3.1-flash
-            name: WorkBuddy · MiniMax M3.1 Flash
+          - id: kimi-k2.8-preview
+            name: WorkBuddy · Kimi-K2.8-Preview
             contextWindow: 1000000
-            maxTokens: 128000
+            maxTokens: 64000
             input:
               - text
               - image
             reasoningEfforts:
               low: low
-              medium: medium
               high: high
-              xhigh: xhigh
               max: max
+          - id: kimi-k2.5
+            name: WorkBuddy · Kimi-K2.5
+            contextWindow: 256000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+            reasoningEfforts: false
+          - id: minimax-m3-pay
+            name: WorkBuddy · MiniMax M3
+            contextWindow: 512000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts: false
           - id: minimax-m2.7
-            name: WorkBuddy · MiniMax M2.7
+            name: WorkBuddy · MiniMax-M2.7
             contextWindow: 200000
             maxTokens: 48000
             input:
               - text
               - image
-            reasoningEfforts:
-              medium: medium
-          - id: kimi-k3.1-pro
-            name: WorkBuddy · Kimi K3.1 Pro
+            reasoningEfforts: false
+          - id: deepseek-v4-flash
+            name: WorkBuddy · DeepSeek V4 Flash
             contextWindow: 1000000
-            maxTokens: 32000
+            maxTokens: 50000
             input:
               - text
               - image
             reasoningEfforts:
-              low: low
               high: high
-              max: max
-          - id: kimi-k3-1
-            name: WorkBuddy · Kimi K3
+              xhigh: xhigh
+          - id: deepseek-v4.1-flash
+            name: WorkBuddy · DeepSeek V4.1 Flash
             contextWindow: 1000000
-            maxTokens: 32000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              medium: medium
-          - id: kimi-k2.8-preview
-            name: WorkBuddy · Kimi K2.8 Preview
-            contextWindow: 1000000
-            maxTokens: 64000
+            maxTokens: 128000
             input:
               - text
               - image
@@ -189,8 +166,17 @@
               - image
             reasoningEfforts:
               high: high
+              xhigh: xhigh
+          - id: deepseek-v3-2-volc
+            name: WorkBuddy · DeepSeek V3.2
+            contextWindow: 96000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+            reasoningEfforts: false
           - id: step-5-preview
-            name: WorkBuddy · Step-5 Preview
+            name: WorkBuddy · Step-5-Preview
             contextWindow: 1000000
             maxTokens: 64000
             input:
@@ -200,10 +186,84 @@
               low: low
               medium: medium
               high: high
-          - id: mimo-v2.6-pro
-            name: WorkBuddy · MiMo V2.6 Pro
+          - id: space-bunny
+            name: WorkBuddy · Space-Bunny
             contextWindow: 1000000
             maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: max
+          - id: mimo-v2.6-pro
+            name: WorkBuddy · Xiaomi MiMo-V2.6-Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts: false
+          - id: minimax-m3.1-flash
+            name: WorkBuddy · MiniMax M3.1 Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: max
+          - id: kimi-k3.1-pro
+            name: WorkBuddy · Kimi-K3.1-Pro
+            contextWindow: 1000000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: kimi-k3.1-pro-highspeed
+            name: WorkBuddy · Kimi K3.1 Pro 高速
+            contextWindow: 1000000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: hy4std
+            name: WorkBuddy · Hy4
+            contextWindow: 960000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              high: high
+          - id: hy4flash-free
+            name: WorkBuddy · Hy4 Flash 免费
+            contextWindow: 960000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              high: high
+          - id: hy4flash
+            name: WorkBuddy · Hy4 Flash
+            contextWindow: 960000
+            maxTokens: 64000
             input:
               - text
               - image

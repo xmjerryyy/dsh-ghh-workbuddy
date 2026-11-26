@@ -1,0 +1,211 @@
+# Bundle patch layer for dsh-ghh-workbuddy.
+#
+# This file is the plugin's OWN configuration layer, loaded because the
+# profile lists this package under dsh.profile.bundles. Keeping the setup
+# here (instead of the profile's cordis.patch.yml) is deliberate: DSH
+# rewrites that file from the settings UI every time a setting changes,
+# which silently deletes any provider block written by hand.
+#
+# It does two things:
+#   1. mounts the loopback relay in-process (no window, no scheduled task)
+#   2. declares a WorkBuddy provider pointed at that relay
+#
+# The gateway rejects harness-identifiable requests, so the provider must
+# NOT point at copilot.tencent.com directly.
+
+- insert:
+    - id: dsh-ghh-workbuddy
+      name: dsh-ghh-workbuddy
+      config:
+        port: 8899
+
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      workbuddy-api:
+        displayName: WorkBuddy API
+        apiKeyEnv: WORKBUDDY_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8899/v2
+        compat:
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          supportsUsageInStreaming: true
+          supportsStrictMode: false
+          maxTokensField: max_tokens
+          thinkingFormat: openai
+        models:
+          - id: hy4free
+            name: WorkBuddy · Hy4 免费
+            contextWindow: 960000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              high: high
+          - id: hy4std
+            name: WorkBuddy · Hy4 STD
+            contextWindow: 960000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              high: high
+          - id: hy3
+            name: WorkBuddy · Hy3 免费
+            contextWindow: 192000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              high: high
+          - id: hy3-x
+            name: WorkBuddy · Hy3-X
+            contextWindow: 192000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              high: high
+          - id: deepseek-v4.1-flash
+            name: WorkBuddy · DeepSeek V4.1 Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: glm-5.3
+            name: WorkBuddy · GLM-5.3
+            contextWindow: 1000000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: glm-5.3-flash
+            name: WorkBuddy · GLM-5.3 Flash
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: glm-5.2
+            name: WorkBuddy · GLM-5.2
+            contextWindow: 1000000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              medium: medium
+          - id: space-bunny
+            name: WorkBuddy · Space-Bunny
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: max
+          - id: minimax-m3.1-flash
+            name: WorkBuddy · MiniMax M3.1 Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: max
+          - id: minimax-m2.7
+            name: WorkBuddy · MiniMax M2.7
+            contextWindow: 200000
+            maxTokens: 48000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              medium: medium
+          - id: kimi-k3.1-pro
+            name: WorkBuddy · Kimi K3.1 Pro
+            contextWindow: 1000000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: kimi-k3-1
+            name: WorkBuddy · Kimi K3
+            contextWindow: 1000000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              medium: medium
+          - id: kimi-k2.8-preview
+            name: WorkBuddy · Kimi K2.8 Preview
+            contextWindow: 1000000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              high: high
+              max: max
+          - id: deepseek-v4-pro
+            name: WorkBuddy · DeepSeek V4 Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              high: high
+          - id: step-5-preview
+            name: WorkBuddy · Step-5 Preview
+            contextWindow: 1000000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: mimo-v2.6-pro
+            name: WorkBuddy · MiMo V2.6 Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              high: high
