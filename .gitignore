@@ -22,3 +22,7 @@ Thumbs.db
 .credentials.yaml
 *.pem
 *.key
+
+# Local backups
+*.bak-*
+*.bak
